@@ -3,52 +3,290 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a56">
 <title>Earn & Learn India</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f6fc;color:#17233b}
-header{background:#102a56;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
-header h1{font-size:25px;margin:5px 0}
-main{padding:20px}
-.balance{background:#e4edff;padding:20px;border-radius:18px;margin-bottom:25px}
-.balance h2{color:#174a9b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:white;padding:25px 10px;text-align:center;border-radius:16px;box-shadow:0 3px 12px #00000010;font-weight:bold}
-.card span{display:block;font-size:30px;margin-bottom:12px}
-button{background:#2563eb;color:white;border:0;padding:15px;border-radius:12px;width:100%;font-size:16px;margin-top:20px}
-nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:14px 3px;box-shadow:0 -2px 12px #0002}
-nav a{text-decoration:none;color:#23416b;font-size:12px;text-align:center}
-footer{text-align:center;padding:25px 10px 90px;color:#777}
+body{margin:0;background:#f2f5fc;color:#17233b;font-family:Arial,sans-serif;padding-bottom:80px}
+header{background:#102a56;color:white;padding:24px 19px 27px;border-radius:0 0 25px 25px}
+header h1{font-size:24px;margin:4px 0 10px}
+header p{margin:0;color:#dce8ff}
+main{padding:18px;max-width:650px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.balance{background:#e4edff;padding:20px;border-radius:18px;margin-bottom:22px}
+.balance h2{color:#174a9b;margin:0 0 10px;font-size:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:19px 12px;text-align:center;border-radius:16px;box-shadow:0 3px 12px #0000000d;margin-bottom:12px}
+.card .emoji{font-size:30px;display:block;margin-bottom:10px}
+.card h3{font-size:16px;margin:5px}
+h2{font-size:22px}
+h3{font-size:17px}
+p{line-height:1.5}
+button{border:0;background:#2563eb;color:white;padding:12px 16px;border-radius:11px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{background:#a6b3c8;cursor:not-allowed}
+.secondary{background:#e7efff;color:#174a9b}
+.full{width:100%;margin-top:12px}
+.item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #0000000b}
+.item p{color:#65748b;font-size:14px}
+input{width:100%;padding:13px;border:1px solid #ccd5e4;border-radius:10px;font-size:15px;margin:8px 0 14px}
+.option{display:block;width:100%;margin:8px 0;text-align:left;background:#edf2fb;color:#17233b}
+.option.correct{background:#d7f5e3;color:#126334}
+.option.wrong{background:#ffe0e0;color:#a32222}
+nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #00000015;z-index:5}
+nav button{background:transparent;color:#344761;padding:5px 2px;font-size:11px;font-weight:normal;flex:1}
+nav button.active{color:#2563eb;font-weight:bold}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+.muted{color:#75839a;font-size:13px}
+footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🇮🇳 Earn & Learn India</h1>
 <p>Learn Today, Grow Tomorrow</p>
 </header>
+
 <main>
+
+<section id="home" class="page active">
 <div class="balance">
-<h2>🪙 0 Coins</h2>
-<p>Your demo coin balance</p>
+<p>YOUR DEMO COIN BALANCE</p>
+<h2>🪙 <span id="homeCoins">0</span> Coins</h2>
+<p class="muted">Practice, learn and improve your skills.</p>
 </div>
 <h2>Explore Dashboard</h2>
 <div class="grid">
-<div class="card"><span>📚</span>Learn & Watch</div>
-<div class="card"><span>🎯</span>Job Preparation</div>
-<div class="card"><span>📝</span>Daily Quiz</div>
-<div class="card"><span>👛</span>My Wallet</div>
+<div class="card" onclick="showPage('learn')"><span class="emoji">📚</span><h3>Learn & Watch</h3></div>
+<div class="card" onclick="showPage('jobs')"><span class="emoji">🎯</span><h3>Job Preparation</h3></div>
+<div class="card" onclick="showPage('quiz')"><span class="emoji">📝</span><h3>Daily Quiz</h3></div>
+<div class="card" onclick="showPage('wallet')"><span class="emoji">👛</span><h3>My Wallet</h3></div>
 </div>
-<button onclick="alert('Welcome to Earn & Learn India!')">Get Started</button>
+<div class="item">
+<h3>Welcome to Earn & Learn India!</h3>
+<p>Build knowledge, practice for exams and track your learning progress.</p>
+<button onclick="showPage('learn')">Start Learning</button>
+</div>
+</section>
+
+<section id="learn" class="page">
+<h2>📚 Learn & Watch</h2>
+<p class="muted">Explore educational topics and mark lessons complete.</p>
+<div class="item">
+<h3>💻 Computer Basics</h3>
+<p>Learn computer fundamentals, hardware and software.</p>
+<button onclick="completeLesson('computer')">Mark Lesson Complete</button>
+</div>
+<div class="item">
+<h3>🌐 Digital Marketing</h3>
+<p>Learn SEO, social media marketing and digital skills.</p>
+<button onclick="completeLesson('marketing')">Mark Lesson Complete</button>
+</div>
+<div class="item">
+<h3>🗣️ English Communication</h3>
+<p>Practice vocabulary, grammar and communication.</p>
+<button onclick="completeLesson('english')">Mark Lesson Complete</button>
+</div>
+<div class="item">
+<h3>📊 Basic Mathematics</h3>
+<p>Improve calculations, percentages and reasoning.</p>
+<button onclick="completeLesson('maths')">Mark Lesson Complete</button>
+</div>
+</section>
+
+<section id="jobs" class="page">
+<h2>🎯 Job Preparation</h2>
+<p class="muted">Practice subjects useful for competitive examinations.</p>
+<div class="item">
+<h3>🏛️ SSC Preparation</h3>
+<p>General awareness, quantitative aptitude, reasoning and English.</p>
+<button onclick="jobInfo('SSC')">Explore Topics</button>
+</div>
+<div class="item">
+<h3>🚂 Railway Preparation</h3>
+<p>Mathematics, general science, reasoning and general awareness.</p>
+<button onclick="jobInfo('Railway')">Explore Topics</button>
+</div>
+<div class="item">
+<h3>🏦 Banking Preparation</h3>
+<p>Quantitative aptitude, reasoning, English and banking awareness.</p>
+<button onclick="jobInfo('Banking')">Explore Topics</button>
+</div>
+<div class="item">
+<h3>👮 Police Preparation</h3>
+<p>General knowledge, reasoning, basic mathematics and physical test awareness.</p>
+<button onclick="jobInfo('Police')">Explore Topics</button>
+</div>
+<div class="item">
+<h3>Important Notice</h3>
+<p>These are preparation categories, not verified live job vacancies. Check official recruitment notifications before applying.</p>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<h2>📝 Knowledge Quiz</h2>
+<p class="muted">Answer correctly to collect demo points. Each question can reward points once per day.</p>
+<div id="quizList"></div>
+</section>
+
+<section id="wallet" class="page">
+<h2>👛 My Wallet</h2>
+<div class="balance">
+<p>AVAILABLE DEMO POINTS</p>
+<h2>🪙 <span id="walletCoins">0</span></h2>
+<p class="muted">Demo points have no cash value.</p>
+</div>
+<div class="item">
+<h3>Transaction History</h3>
+<div id="history"><p class="muted">No activity yet.</p></div>
+</div>
+<div class="item">
+<h3>Withdrawal Status</h3>
+<p>Real-money withdrawal is not enabled in this prototype.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 My Profile</h2>
+<div class="item">
+<label for="userName">Your Name</label>
+<input id="userName" placeholder="Enter your name">
+<label for="userEmail">Email Address</label>
+<input id="userEmail" type="email" placeholder="Enter your email">
+<button class="full" onclick="saveProfile()">Save Profile</button>
+<p id="profileMessage" class="muted"></p>
+</div>
+<div class="item">
+<h3>Account Information</h3>
+<p>Platform: Earn & Learn India</p>
+<p>Account: Local Demo Profile</p>
+<p>Membership and payments are not activated.</p>
+</div>
+</section>
+
 </main>
+
+<footer>© 2026 Earn & Learn India<br>Learn Today, Grow Tomorrow.</footer>
+
 <nav>
-<a href="#">🏠<br>Home</a>
-<a href="#learn">📚<br>Learn</a>
-<a href="#jobs">🎯<br>Jobs</a>
-<a href="#wallet">👛<br>Wallet</a>
-<a href="#profile">👤<br>Profile</a>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Home</button>
+<button data-page="learn" onclick="showPage('learn')"><span>📚</span>Learn</button>
+<button data-page="jobs" onclick="showPage('jobs')"><span>🎯</span>Jobs</button>
+<button data-page="wallet" onclick="showPage('wallet')"><span>👛</span>Wallet</button>
+<button data-page="profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
 </nav>
-<footer>© 2026 Earn & Learn India</footer>
+
+<script>
+const questions=[
+{id:"q1",q:"What is the capital of India?",options:["Mumbai","New Delhi","Kolkata","Chennai"],answer:1},
+{id:"q2",q:"What does CPU stand for?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
+{id:"q3",q:"What is 25% of 200?",options:["25","40","50","75"],answer:2}
+];
+
+let coins=Number(localStorage.getItem("eliCoins")||0);
+let history=JSON.parse(localStorage.getItem("eliHistory")||"[]");
+let completed=JSON.parse(localStorage.getItem("eliLessons")||"[]");
+let claimed=JSON.parse(localStorage.getItem("eliClaimed")||"{}");
+
+function saveData(){
+localStorage.setItem("eliCoins",coins);
+localStorage.setItem("eliHistory",JSON.stringify(history));
+localStorage.setItem("eliLessons",JSON.stringify(completed));
+localStorage.setItem("eliClaimed",JSON.stringify(claimed));
+updateWallet();
+}
+
+function updateWallet(){
+document.getElementById("homeCoins").textContent=coins;
+document.getElementById("walletCoins").textContent=coins;
+document.getElementById("history").innerHTML=history.length?
+history.slice().reverse().map(x=>"<p>🪙 "+escapeHTML(x.text)+" <b>+"+x.amount+"</b><br><span class='muted'>"+escapeHTML(x.date)+"</span></p>").join(""):
+"<p class='muted'>No activity yet.</p>";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+window.scrollTo(0,0);
+if(id==="quiz")renderQuiz();
+if(id==="wallet")updateWallet();
+}
+
+function addPoints(amount,text){
+coins+=amount;
+history.push({amount,text,date:new Date().toLocaleString()});
+saveData();
+}
+
+function completeLesson(id){
+if(completed.includes(id)){
+alert("You have already marked this lesson complete.");
+return;
+}
+completed.push(id);
+addPoints(2,"Lesson completed: "+id);
+localStorage.setItem("eliLessons",JSON.stringify(completed));
+alert("Lesson marked complete! 2 demo points added.");
+}
+
+function renderQuiz(){
+const today=new Date().toISOString().slice(0,10);
+document.getElementById("quizList").innerHTML=questions.map(q=>{
+const done=claimed[today]&&claimed[today].includes(q.id);
+return `<div class="item"><h3>${q.q}</h3>
+${q.options.map((o,i)=>`<button class="option" ${done?"disabled":""} onclick="answerQuiz('${q.id}',${i})">${o}</button>`).join("")}
+<p class="muted" id="status-${q.id}">${done?"Completed today.": "Correct answer earns 5 demo points."}</p></div>`;
+}).join("");
+}
+
+function answerQuiz(id,choice){
+const q=questions.find(x=>x.id===id);
+const today=new Date().toISOString().slice(0,10);
+if(!q||claimed[today]?.includes(id))return;
+if(!claimed[today])claimed[today]=[];
+claimed[today].push(id);
+if(choice===q.answer){
+addPoints(5,"Correct quiz answer");
+document.getElementById("status-"+id).textContent="Correct! 5 demo points added.";
+}else{
+document.getElementById("status-"+id).textContent="Not quite. Correct answer: "+q.options[q.answer]+". No points added.";
+}
+saveData();
+renderQuiz();
+}
+
+function jobInfo(type){
+const topics={
+SSC:"Topics: General Intelligence, Quantitative Aptitude, English and General Awareness.",
+Railway:"Topics: Mathematics, General Intelligence, General Science and General Awareness.",
+Banking:"Topics: Quantitative Aptitude, Reasoning, English and Banking Awareness.",
+Police:"Topics: General Knowledge, Reasoning, Mathematics and physical test awareness."
+};
+alert(type+" Preparation\n\n"+topics[type]);
+}
+
+function saveProfile(){
+const name=document.getElementById("userName").value.trim();
+const email=document.getElementById("userEmail").value.trim();
+if(!name||!email||!email.includes("@")){
+document.getElementById("profileMessage").textContent="Please enter a valid name and email.";
+return;
+}
+localStorage.setItem("eliName",name);
+localStorage.setItem("eliEmail",email);
+document.getElementById("profileMessage").textContent="Profile saved on this device!";
+}
+
+document.getElementById("userName").value=localStorage.getItem("eliName")||"";
+document.getElementById("userEmail").value=localStorage.getItem("eliEmail")||"";
+updateWallet();
+</script>
 </body>
 </html>
-
