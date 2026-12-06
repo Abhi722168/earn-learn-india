@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,22 +7,19 @@
 <title>Earn & Learn India</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fc;color:#17233b;font-family:Arial,sans-serif;padding-bottom:80px}
+body{margin:0;background:#f2f5fc;color:#17233b;font-family:Arial,sans-serif;padding-bottom:85px}
 header{background:#102a56;color:white;padding:24px 19px 27px;border-radius:0 0 25px 25px}
 header h1{font-size:24px;margin:4px 0 10px}
 header p{margin:0;color:#dce8ff}
 main{padding:18px;max-width:650px;margin:auto}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .balance{background:#e4edff;padding:20px;border-radius:18px;margin-bottom:22px}
 .balance h2{color:#174a9b;margin:0 0 10px;font-size:28px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:19px 12px;text-align:center;border-radius:16px;box-shadow:0 3px 12px #0000000d;margin-bottom:12px}
+.card{background:white;padding:19px 12px;text-align:center;border-radius:16px;box-shadow:0 3px 12px #0000000d;margin-bottom:12px;cursor:pointer}
 .card .emoji{font-size:30px;display:block;margin-bottom:10px}
 .card h3{font-size:16px;margin:5px}
-h2{font-size:22px}
-h3{font-size:17px}
-p{line-height:1.5}
+h2{font-size:22px}h3{font-size:17px}p{line-height:1.5}
 button{border:0;background:#2563eb;color:white;padding:12px 16px;border-radius:11px;font-size:14px;font-weight:bold;cursor:pointer}
 button:disabled{background:#a6b3c8;cursor:not-allowed}
 .secondary{background:#e7efff;color:#174a9b}
@@ -31,130 +27,69 @@ button:disabled{background:#a6b3c8;cursor:not-allowed}
 .item{background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #0000000b}
 .item p{color:#65748b;font-size:14px}
 input{width:100%;padding:13px;border:1px solid #ccd5e4;border-radius:10px;font-size:15px;margin:8px 0 14px}
-.option{display:block;width:100%;margin:8px 0;text-align:left;background:#edf2fb;color:#17233b}
-
-.option.selected {
-  background: #dbeafe;
-  outline: 2px solid #2563eb;
-}
-  {background:#d7f5e3;color:#126334}
+.option{display:block;width:100%;margin:8px 0;text-align:left;background:#edf2fb;color:#17233b;min-height:45px}
+.option.correct{background:#d7f5e3;color:#126334}
 .option.wrong{background:#ffe0e0;color:#a32222}
+.muted{color:#75839a;font-size:13px}
+footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
+#quizCategories{margin:15px 0;display:flex;flex-wrap:wrap;gap:8px}
+#quizCategories button{flex:1 1 40%;font-size:12px}
 nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #00000015;z-index:5}
 nav button{background:transparent;color:#344761;padding:5px 2px;font-size:11px;font-weight:normal;flex:1}
 nav button.active{color:#2563eb;font-weight:bold}
 nav span{display:block;font-size:20px;margin-bottom:4px}
-.muted{color:#75839a;font-size:13px}
-footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
-
-#quizCategories {
-  margin: 15px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-#quizCategories button {
-  flex: 1 1 40%;
-  font-size: 12px;
-}
-
-#quizList .option {
-  min-height: 45px;
-}
-
-#quizList .item {
-  padding: 20px;
-       }
-           </style>
+.notice{padding:12px;border-radius:10px;background:#fff7df;color:#795600;font-size:13px}
+</style>
 </head>
 <body>
-
 <header>
 <h1>🇮🇳 Earn & Learn India</h1>
 <p>Learn Today, Grow Tomorrow</p>
 </header>
 
 <main>
-
 <section id="home" class="page active">
-<div class="balance">
-<p>YOUR DEMO COIN BALANCE</p>
-<h2>🪙 <span id="homeCoins">0</span> Coins</h2>
-<p class="muted">Practice, learn and improve your skills.</p>
-</div>
-<h2>Explore Dashboard</h2>
-<div class="grid">
-<div class="card" onclick="showPage('learn')"><span class="emoji">📚</span><h3>Learn & Watch</h3></div>
-<div class="card" onclick="showPage('jobs')"><span class="emoji">🎯</span><h3>Job Preparation</h3></div>
-<div class="card" onclick="showPage('quiz')"><span class="emoji">📝</span><h3>Daily Quiz</h3></div>
-<div class="card" onclick="showPage('wallet')"><span class="emoji">👛</span><h3>My Wallet</h3></div>
-</div>
-<div class="item">
-<h3>Welcome to Earn & Learn India!</h3>
-<p>Build knowledge, practice for exams and track your learning progress.</p>
-<button onclick="showPage('learn')">Start Learning</button>
-</div>
+  <div class="balance">
+    <p>YOUR DEMO COIN BALANCE</p>
+    <h2>🪙 <span id="homeCoins">0</span> Coins</h2>
+    <p class="muted">Practice, learn and improve your skills.</p>
+  </div>
+  <h2>Explore Dashboard</h2>
+  <div class="grid">
+    <div class="card" onclick="showPage('learn')"><span class="emoji">📚</span><h3>Learn & Watch</h3></div>
+    <div class="card" onclick="showPage('jobs')"><span class="emoji">🎯</span><h3>Job Preparation</h3></div>
+    <div class="card" onclick="showPage('quiz')"><span class="emoji">📝</span><h3>Daily Quiz</h3></div>
+    <div class="card" onclick="showPage('wallet')"><span class="emoji">👛</span><h3>My Wallet</h3></div>
+  </div>
+  <div class="item">
+    <h3>Welcome to Earn & Learn India!</h3>
+    <p>Build knowledge, practice for exams and track your learning progress.</p>
+    <button onclick="showPage('learn')">Start Learning</button>
+  </div>
 </section>
 
 <section id="learn" class="page">
-<h2>📚 Learn & Watch</h2>
-<p class="muted">Explore educational topics and mark lessons complete.</p>
-<div class="item">
-<h3>💻 Computer Basics</h3>
-<p>Learn computer fundamentals, hardware and software.</p>
-<button onclick="completeLesson('computer')">Mark Lesson Complete</button>
-</div>
-<div class="item">
-<h3>🌐 Digital Marketing</h3>
-<p>Learn SEO, social media marketing and digital skills.</p>
-<button onclick="completeLesson('marketing')">Mark Lesson Complete</button>
-</div>
-<div class="item">
-<h3>🗣️ English Communication</h3>
-<p>Practice vocabulary, grammar and communication.</p>
-<button onclick="completeLesson('english')">Mark Lesson Complete</button>
-</div>
-<div class="item">
-<h3>📊 Basic Mathematics</h3>
-<p>Improve calculations, percentages and reasoning.</p>
-<button onclick="completeLesson('maths')">Mark Lesson Complete</button>
-</div>
+  <h2>📚 Learn & Watch</h2>
+  <p class="muted">Explore educational topics and mark lessons complete. Each lesson gives 2 demo coins once.</p>
+  <div class="item"><h3>💻 Computer Basics</h3><p>Learn computer fundamentals, hardware and software.</p><button id="lesson-computer" onclick="completeLesson('computer')">Mark Lesson Complete</button></div>
+  <div class="item"><h3>🌐 Digital Marketing</h3><p>Learn SEO, social media marketing and digital skills.</p><button id="lesson-marketing" onclick="completeLesson('marketing')">Mark Lesson Complete</button></div>
+  <div class="item"><h3>🗣️ English Communication</h3><p>Practice vocabulary, grammar and communication.</p><button id="lesson-english" onclick="completeLesson('english')">Mark Lesson Complete</button></div>
+  <div class="item"><h3>📊 Basic Mathematics</h3><p>Improve calculations, percentages and reasoning.</p><button id="lesson-maths" onclick="completeLesson('maths')">Mark Lesson Complete</button></div>
 </section>
 
 <section id="jobs" class="page">
-<h2>🎯 Job Preparation</h2>
-<p class="muted">Practice subjects useful for competitive examinations.</p>
-<div class="item">
-<h3>🏛️ SSC Preparation</h3>
-<p>General awareness, quantitative aptitude, reasoning and English.</p>
-<button onclick="jobInfo('SSC')">Explore Topics</button>
-</div>
-<div class="item">
-<h3>🚂 Railway Preparation</h3>
-<p>Mathematics, general science, reasoning and general awareness.</p>
-<button onclick="jobInfo('Railway')">Explore Topics</button>
-</div>
-<div class="item">
-<h3>🏦 Banking Preparation</h3>
-<p>Quantitative aptitude, reasoning, English and banking awareness.</p>
-<button onclick="jobInfo('Banking')">Explore Topics</button>
-</div>
-<div class="item">
-<h3>👮 Police Preparation</h3>
-<p>General knowledge, reasoning, basic mathematics and physical test awareness.</p>
-<button onclick="jobInfo('Police')">Explore Topics</button>
-</div>
-<div class="item">
-<h3>Important Notice</h3>
-<p>These are preparation categories, not verified live job vacancies. Check official recruitment notifications before applying.</p>
-</div>
+  <h2>🎯 Job Preparation</h2>
+  <p class="muted">Practice subjects useful for competitive examinations.</p>
+  <div class="item"><h3>🏛️ SSC Preparation</h3><p>General awareness, quantitative aptitude, reasoning and English.</p><button onclick="jobInfo('SSC')">Explore Topics</button></div>
+  <div class="item"><h3>🚂 Railway Preparation</h3><p>Mathematics, general science, reasoning and general awareness.</p><button onclick="jobInfo('Railway')">Explore Topics</button></div>
+  <div class="item"><h3>🏦 Banking Preparation</h3><p>Quantitative aptitude, reasoning, English and banking awareness.</p><button onclick="jobInfo('Banking')">Explore Topics</button></div>
+  <div class="item"><h3>👮 Police Preparation</h3><p>General knowledge, reasoning, basic mathematics and physical test awareness.</p><button onclick="jobInfo('Police')">Explore Topics</button></div>
+  <div class="item"><h3>Important Notice</h3><p>These are preparation categories, not verified live job vacancies. Check official recruitment notifications before applying.</p></div>
 </section>
-
 
 <section id="quiz" class="page">
   <h2>📝 Daily Quiz</h2>
   <p class="muted">Choose a category and test your knowledge!</p>
-
   <div class="balance">
     <h3>🪙 Daily Quiz Progress</h3>
     <p>Questions attempted: <b id="attemptCount">0</b>/5</p>
@@ -162,12 +97,9 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
     <p>Wrong answers: <b id="wrongCount">0</b></p>
     <p>Maximum reward: 5 demo coins daily.</p>
   </div>
-
   <h3>Choose Category</h3>
-  <div id="quizCategories" class="grid"></div>
-
+  <div id="quizCategories"></div>
   <div id="quizList"></div>
-
   <div class="item">
     <h3>🏆 Leaderboard Preview</h3>
     <p>Your total demo coins:</p>
@@ -175,47 +107,24 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
     <p class="muted">Global rankings will be enabled after connecting a secure user database.</p>
   </div>
 </section>
-  
-<h2>📝 Knowledge Quiz</h2>
-<p class="muted">5 questions daily. Each correct answer earns 1 demo coin. Maximum 5 coins per day!</p>
-<div id="quizList"></div>
-</section>
 
 <section id="wallet" class="page">
-<h2>👛 My Wallet</h2>
-<div class="balance">
-<p>AVAILABLE DEMO POINTS</p>
-<h2>🪙 <span id="walletCoins">0</span></h2>
-<p class="muted">Demo points have no cash value.</p>
-</div>
-<div class="item">
-<h3>Transaction History</h3>
-<div id="history"><p class="muted">No activity yet.</p></div>
-</div>
-<div class="item">
-<h3>Withdrawal Status</h3>
-<p>Real-money withdrawal is not enabled in this prototype.</p>
-</div>
+  <h2>👛 My Wallet</h2>
+  <div class="balance"><p>AVAILABLE DEMO POINTS</p><h2>🪙 <span id="walletCoins">0</span></h2><p class="muted">Demo points have no cash value.</p></div>
+  <div class="item"><h3>Transaction History</h3><div id="history"><p class="muted">No activity yet.</p></div></div>
+  <div class="item"><h3>Withdrawal Status</h3><p>Real-money withdrawal is not enabled in this prototype.</p></div>
 </section>
 
 <section id="profile" class="page">
-<h2>👤 My Profile</h2>
-<div class="item">
-<label for="userName">Your Name</label>
-<input id="userName" placeholder="Enter your name">
-<label for="userEmail">Email Address</label>
-<input id="userEmail" type="email" placeholder="Enter your email">
-<button class="full" onclick="saveProfile()">Save Profile</button>
-<p id="profileMessage" class="muted"></p>
-</div>
-<div class="item">
-<h3>Account Information</h3>
-<p>Platform: Earn & Learn India</p>
-<p>Account: Local Demo Profile</p>
-<p>Membership and payments are not activated.</p>
-</div>
+  <h2>👤 My Profile</h2>
+  <div class="item">
+    <label for="userName">Your Name</label><input id="userName" placeholder="Enter your name">
+    <label for="userEmail">Email Address</label><input id="userEmail" type="email" placeholder="Enter your email">
+    <button class="full" onclick="saveProfile()">Save Profile</button>
+    <p id="profileMessage" class="muted"></p>
+  </div>
+  <div class="item"><h3>Account Information</h3><p>Platform: Earn & Learn India</p><p>Account: Local Demo Profile</p><p>Membership and payments are not activated.</p></div>
 </section>
-
 </main>
 
 <footer>© 2026 Earn & Learn India<br>Learn Today, Grow Tomorrow.</footer>
@@ -229,143 +138,181 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 </nav>
 
 <script>
-
-
-const categories = [
-  "General Knowledge",
-  "Computer",
-  "English",
-  "Maths",
-  "Digital Marketing"
-];
-
+const STORAGE_KEY = "eliAppData_v2";
+const categories = ["General Knowledge","Computer","English","Maths","Digital Marketing"];
 const questions = [
-  {id:"q1",category:"General Knowledge",q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
-  {id:"q2",category:"Computer",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
-  {id:"q3",category:"Maths",q:"200 का 25% कितना है?",options:["25","40","50","75"],answer:2},
-  {id:"q4",category:"General Knowledge",q:"भारत का राष्ट्रीय पशु कौन है?",options:["शेर","बाघ","हाथी","घोड़ा"],answer:1},
-  {id:"q5",category:"English",q:"Plural of Child क्या है?",options:["Childs","Children","Childes","Childrens"],answer:1},
-
-  {id:"q6",category:"Computer",q:"कंप्यूटर का दिमाग किसे कहते हैं?",options:["Mouse","Keyboard","CPU","Monitor"],answer:2},
-  {id:"q7",category:"English",q:"Opposite of Hot?",options:["Warm","Cold","Heat","Fire"],answer:1},
-  {id:"q8",category:"Maths",q:"12 × 5 कितना है?",options:["50","55","60","65"],answer:2},
-  {id:"q9",category:"Digital Marketing",q:"SEO का पूरा नाम क्या है?",options:["Search Engine Optimization","Social Email Option","Search Easy Online","Site Engine Order"],answer:0},
-  {id:"q10",category:"General Knowledge",q:"भारत का राष्ट्रीय पक्षी कौन है?",options:["तोता","मोर","कबूतर","हंस"],answer:1},
-
-  {id:"q11",category:"Computer",q:"HTML का उपयोग किसमें होता है?",options:["Web pages","Cooking","Painting walls","Driving"],answer:0},
-  {id:"q12",category:"English",q:"Past tense of Go?",options:["Goed","Going","Went","Gone"],answer:2},
-  {id:"q13",category:"Maths",q:"100 ÷ 4 कितना है?",options:["20","25","30","40"],answer:1},
-  {id:"q14",category:"Digital Marketing",q:"CTR का मतलब क्या है?",options:["Click Through Rate","Cost To Reach","Customer Time Report","Click Total Result"],answer:0},
-  {id:"q15",category:"General Knowledge",q:"भारत का राष्ट्रीय फूल कौन सा है?",options:["गुलाब","कमल","चमेली","सूरजमुखी"],answer:1}
+{id:"q1",category:"General Knowledge",q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
+{id:"q2",category:"Computer",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
+{id:"q3",category:"Maths",q:"200 का 25% कितना है?",options:["25","40","50","75"],answer:2},
+{id:"q4",category:"General Knowledge",q:"भारत का राष्ट्रीय पशु कौन है?",options:["शेर","बाघ","हाथी","घोड़ा"],answer:1},
+{id:"q5",category:"English",q:"Plural of Child क्या है?",options:["Childs","Children","Childes","Childrens"],answer:1},
+{id:"q6",category:"Computer",q:"कंप्यूटर का दिमाग किसे कहते हैं?",options:["Mouse","Keyboard","CPU","Monitor"],answer:2},
+{id:"q7",category:"English",q:"Opposite of Hot?",options:["Warm","Cold","Heat","Fire"],answer:1},
+{id:"q8",category:"Maths",q:"12 × 5 कितना है?",options:["50","55","60","65"],answer:2},
+{id:"q9",category:"Digital Marketing",q:"SEO का पूरा नाम क्या है?",options:["Search Engine Optimization","Social Email Option","Search Easy Online","Site Engine Order"],answer:0},
+{id:"q10",category:"General Knowledge",q:"भारत का राष्ट्रीय पक्षी कौन है?",options:["तोता","मोर","कबूतर","हंस"],answer:1},
+{id:"q11",category:"Computer",q:"HTML का उपयोग किसमें होता है?",options:["Web pages","Cooking","Painting walls","Driving"],answer:0},
+{id:"q12",category:"English",q:"Past tense of Go?",options:["Goed","Going","Went","Gone"],answer:2},
+{id:"q13",category:"Maths",q:"100 ÷ 4 कितना है?",options:["20","25","30","40"],answer:1},
+{id:"q14",category:"Digital Marketing",q:"CTR का मतलब क्या है?",options:["Click Through Rate","Cost To Reach","Customer Time Report","Click Total Result"],answer:0},
+{id:"q15",category:"General Knowledge",q:"भारत का राष्ट्रीय फूल कौन सा है?",options:["गुलाब","कमल","चमेली","सूरजमुखी"],answer:1}
 ];
 
+function loadData(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {
+      coins: Number.isFinite(saved.coins) ? saved.coins : 0,
+      history: Array.isArray(saved.history) ? saved.history : [],
+      completedLessons: Array.isArray(saved.completedLessons) ? saved.completedLessons : [],
+      quizByDate: saved.quizByDate && typeof saved.quizByDate === "object" ? saved.quizByDate : {},
+      name: saved.name || localStorage.getItem("eliName") || "",
+      email: saved.email || localStorage.getItem("eliEmail") || ""
+    };
+  } catch(e) {
+    return {coins:0,history:[],completedLessons:[],quizByDate:{},name:"",email:""};
+  }
+}
+let appData = loadData();
 let selectedCategory = "All";
 
-function selectQuizCategory(category) {
-  selectedCategory = category;
+function saveData(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  // Keep old profile keys readable for this prototype.
+  localStorage.setItem("eliName", appData.name || "");
+  localStorage.setItem("eliEmail", appData.email || "");
+}
+function localDateKey(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function todayQuiz(){
+  const key = localDateKey();
+  if(!appData.quizByDate[key]) appData.quizByDate[key] = {answered:[],correct:0,wrong:0};
+  return appData.quizByDate[key];
+}
+function updateWallet(){
+  const value = String(appData.coins);
+  document.getElementById("homeCoins").textContent = value;
+  document.getElementById("walletCoins").textContent = value;
+  document.getElementById("quizTotalCoins").textContent = value;
+  const history = document.getElementById("history");
+  if(appData.history.length){
+    history.innerHTML = appData.history.slice(0,30).map(item =>
+      `<p>🪙 ${escapeHTML(item.label)} <b>+${item.amount}</b><br><span class="muted">${escapeHTML(item.date)}</span></p>`
+    ).join("");
+  } else {
+    history.innerHTML = '<p class="muted">No activity yet.</p>';
+  }
+  ["computer","marketing","english","maths"].forEach(id=>{
+    const btn=document.getElementById("lesson-"+id);
+    if(btn){
+      const done=appData.completedLessons.includes(id);
+      btn.disabled=done;
+      btn.textContent=done?"Lesson Completed ✓":"Mark Lesson Complete";
+    }
+  });
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addPoints(amount, label){
+  appData.coins += amount;
+  appData.history.unshift({amount,label,date:new Date().toLocaleString("en-IN")});
+  saveData();
+  updateWallet();
+}
+function completeLesson(id){
+  if(appData.completedLessons.includes(id)){
+    alert("You have already completed this lesson.");
+    return;
+  }
+  appData.completedLessons.push(id);
+  addPoints(2, "Lesson completed: "+id);
+  alert("Lesson marked complete! 2 demo points added.");
+}
+function showPage(page){
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  const target=document.getElementById(page);
+  if(target) target.classList.add("active");
+  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
+  if(page==="quiz") renderQuiz();
+  if(page==="wallet"||page==="home") updateWallet();
+  window.scrollTo(0,0);
+}
+function jobInfo(type){
+  const topics={
+    SSC:"General Intelligence, Quantitative Aptitude, English and General Awareness.",
+    Railway:"Mathematics, General Intelligence, General Science and General Awareness.",
+    Banking:"Quantitative Aptitude, Reasoning, English and Banking Awareness.",
+    Police:"General Knowledge, Reasoning, Mathematics and physical test awareness."
+  };
+  alert(type+" Preparation\n\nTopics: "+topics[type]);
+}
+function selectQuizCategory(category){
+  selectedCategory=category;
   renderQuiz();
 }
-
-function renderQuiz() {
-  const today = new Date().toISOString().slice(0,10);
-  const answered = claimed[today] || [];
-  const correct = JSON.parse(localStorage.getItem("eliCorrect") || "{}");
-  const wrong = JSON.parse(localStorage.getItem("eliWrong") || "{}");
-
-  document.getElementById("attemptCount").textContent = answered.length;
-  document.getElementById("correctCount").textContent = correct[today] || 0;
-  document.getElementById("wrongCount").textContent = wrong[today] || 0;
-  document.getElementById("quizTotalCoins").textContent = coins;
-
-  document.getElementById("quizCategories").innerHTML =
-    ["All", ...categories].map(c =>
-      `<button class="${selectedCategory===c ? "" : "secondary"}"
-       onclick="selectQuizCategory('${c}')">${c}</button>`
-    ).join("");
-
-  const filtered = questions.filter(q =>
-    selectedCategory === "All" || q.category === selectedCategory
-  );
-
-  document.getElementById("quizList").innerHTML =
-    filtered.map(q => {
-      const done = answered.includes(q.id);
-      const limit = answered.length >= 5;
-
-      return `<div class="item">
-        <p class="muted">${q.category}</p>
-        <h3>${q.q}</h3>
-        ${q.options.map((o,i) =>
-          `<button class="option"
-          ${done || limit ? "disabled" : ""}
-          onclick="answerQuiz('${q.id}',${i})">${o}</button>`
-        ).join("")}
-        <p class="muted">${done ? "Completed today." :
-          limit ? "Daily limit reached." : "Correct answer earns 1 demo coin."}</p>
-      </div>`;
-    }).join("");
+function renderQuiz(){
+  const daily=todayQuiz();
+  document.getElementById("attemptCount").textContent=daily.answered.length;
+  document.getElementById("correctCount").textContent=daily.correct;
+  document.getElementById("wrongCount").textContent=daily.wrong;
+  document.getElementById("quizTotalCoins").textContent=appData.coins;
+  document.getElementById("quizCategories").innerHTML=["All",...categories].map(c=>
+    `<button class="${selectedCategory===c?"":"secondary"}" onclick="selectQuizCategory('${c}')">${c}</button>`
+  ).join("");
+  const filtered=questions.filter(q=>selectedCategory==="All"||q.category===selectedCategory);
+  document.getElementById("quizList").innerHTML=filtered.map(q=>{
+    const done=daily.answered.includes(q.id);
+    const limit=daily.answered.length>=5;
+    return `<div class="item">
+      <p class="muted">${q.category}</p><h3>${q.q}</h3>
+      ${q.options.map((o,i)=>`<button class="option" ${done||limit?"disabled":""} onclick="answerQuiz('${q.id}',${i})">${o}</button>`).join("")}
+      <p class="muted">${done?"Completed today.":limit?"Daily limit reached.":"Correct answer earns 1 demo coin."}</p>
+    </div>`;
+  }).join("");
 }
-
-function answerQuiz(id, choice) {
-  const q = questions.find(x => x.id === id);
-  const today = new Date().toISOString().slice(0,10);
-
-  if (!q) return;
-
-  if (!claimed[today]) claimed[today] = [];
-
-  if (claimed[today].includes(id) || claimed[today].length >= 5) {
+function answerQuiz(id,choice){
+  const q=questions.find(item=>item.id===id);
+  if(!q) return;
+  const daily=todayQuiz();
+  if(daily.answered.includes(id)||daily.answered.length>=5){
     alert("Daily quiz limit reached!");
     return;
   }
-
-  claimed[today].push(id);
-
-  const correct = JSON.parse(localStorage.getItem("eliCorrect") || "{}");
-  const wrong = JSON.parse(localStorage.getItem("eliWrong") || "{}");
-
-  if (choice === q.answer) {
-    correct[today] = (correct[today] || 0) + 1;
-    addPoints(1, "Quiz completed: " + q.category);
+  daily.answered.push(id);
+  if(choice===q.answer){
+    daily.correct++;
+    addPoints(1,"Quiz completed: "+q.category);
     alert("Correct answer! 1 demo coin added.");
   } else {
-    wrong[today] = (wrong[today] || 0) + 1;
-    alert("Wrong answer! Correct answer: " + q.options[q.answer]);
+    daily.wrong++;
+    alert("Wrong answer! Correct answer: "+q.options[q.answer]);
   }
-
-  localStorage.setItem("eliCorrect", JSON.stringify(correct));
-  localStorage.setItem("eliWrong", JSON.stringify(wrong));
-
   saveData();
+  updateWallet();
   renderQuiz();
 }
-  
-
-function jobInfo(type)
-{
-const topics={
-SSC:"Topics: General Intelligence, Quantitative Aptitude, English and General Awareness.",
-Railway:"Topics: Mathematics, General Intelligence, General Science and General Awareness.",
-Banking:"Topics: Quantitative Aptitude, Reasoning, English and Banking Awareness.",
-Police:"Topics: General Knowledge, Reasoning, Mathematics and physical test awareness."
-};
-alert(type+" Preparation\n\n"+topics[type]);
-}
-
 function saveProfile(){
-const name=document.getElementById("userName").value.trim();
-const email=document.getElementById("userEmail").value.trim();
-if(!name||!email||!email.includes("@")){
-document.getElementById("profileMessage").textContent="Please enter a valid name and email.";
-return;
-}
-localStorage.setItem("eliName",name);
-localStorage.setItem("eliEmail",email);
-document.getElementById("profileMessage").textContent="Profile saved on this device!";
+  const name=document.getElementById("userName").value.trim();
+  const email=document.getElementById("userEmail").value.trim();
+  if(!name||!email||!email.includes("@")){
+    document.getElementById("profileMessage").textContent="Please enter a valid name and email.";
+    return;
+  }
+  appData.name=name;
+  appData.email=email;
+  saveData();
+  document.getElementById("profileMessage").textContent="Profile saved on this device!";
 }
 
-document.getElementById("userName").value=localStorage.getItem("eliName")||"";
-document.getElementById("userEmail").value=localStorage.getItem("eliEmail")||"";
+document.getElementById("userName").value=appData.name;
+document.getElementById("userEmail").value=appData.email;
+saveData();
 updateWallet();
 </script>
 </body>
