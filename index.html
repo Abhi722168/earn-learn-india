@@ -32,7 +32,12 @@ button:disabled{background:#a6b3c8;cursor:not-allowed}
 .item p{color:#65748b;font-size:14px}
 input{width:100%;padding:13px;border:1px solid #ccd5e4;border-radius:10px;font-size:15px;margin:8px 0 14px}
 .option{display:block;width:100%;margin:8px 0;text-align:left;background:#edf2fb;color:#17233b}
-.option.correct{background:#d7f5e3;color:#126334}
+
+.option.selected {
+  background: #dbeafe;
+  outline: 2px solid #2563eb;
+}
+  {background:#d7f5e3;color:#126334}
 .option.wrong{background:#ffe0e0;color:#a32222}
 nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #00000015;z-index:5}
 nav button{background:transparent;color:#344761;padding:5px 2px;font-size:11px;font-weight:normal;flex:1}
@@ -127,7 +132,7 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 
 <section id="quiz" class="page">
 <h2>📝 Knowledge Quiz</h2>
-<p class="muted">Answer correctly to collect demo points. Each question can reward points once per day.</p>
+<p class="muted">5 questions daily. Each correct answer earns 1 demo coin. Maximum 5 coins per day!</p>
 <div id="quizList"></div>
 </section>
 
@@ -179,11 +184,17 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 </nav>
 
 <script>
-const questions=[
-{id:"q1",q:"What is the capital of India?",options:["Mumbai","New Delhi","Kolkata","Chennai"],answer:1},
-{id:"q2",q:"What does CPU stand for?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
-{id:"q3",q:"What is 25% of 200?",options:["25","40","50","75"],answer:2}
+
+const questions = [
+ {id:"q1",q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
+ {id:"q2",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
+ {id:"q3",q:"200 का 25% कितना है?",options:["25","40","50","75"],answer:2},
+ {id:"q4",q:"भारत का राष्ट्रीय पशु कौन है?",options:["शेर","बाघ","हाथी","घोड़ा"],answer:1},
+ {id:"q5",q:"एक सप्ताह में कितने दिन होते हैं?",options:["5","6","7","8"],answer:2}
 ];
+
+let quizAnswers = {};
+  
 
 let coins=Number(localStorage.getItem("eliCoins")||0);
 let history=JSON.parse(localStorage.getItem("eliHistory")||"[]");
@@ -235,7 +246,6 @@ addPoints(2,"Lesson completed: "+id);
 localStorage.setItem("eliLessons",JSON.stringify(completed));
 alert("Lesson marked complete! 2 demo points added.");
 }
-
 function renderQuiz(){
 const today=new Date().toISOString().slice(0,10);
 document.getElementById("quizList").innerHTML=questions.map(q=>{
@@ -262,7 +272,8 @@ saveData();
 renderQuiz();
 }
 
-function jobInfo(type){
+function jobInfo(type)
+{
 const topics={
 SSC:"Topics: General Intelligence, Quantitative Aptitude, English and General Awareness.",
 Railway:"Topics: Mathematics, General Intelligence, General Science and General Awareness.",
