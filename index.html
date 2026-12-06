@@ -45,7 +45,27 @@ nav button.active{color:#2563eb;font-weight:bold}
 nav span{display:block;font-size:20px;margin-bottom:4px}
 .muted{color:#75839a;font-size:13px}
 footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
-</style>
+
+#quizCategories {
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#quizCategories button {
+  flex: 1 1 40%;
+  font-size: 12px;
+}
+
+#quizList .option {
+  min-height: 45px;
+}
+
+#quizList .item {
+  padding: 20px;
+       }
+           </style>
 </head>
 <body>
 
@@ -130,7 +150,32 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 </div>
 </section>
 
+
 <section id="quiz" class="page">
+  <h2>📝 Daily Quiz</h2>
+  <p class="muted">Choose a category and test your knowledge!</p>
+
+  <div class="balance">
+    <h3>🪙 Daily Quiz Progress</h3>
+    <p>Questions attempted: <b id="attemptCount">0</b>/5</p>
+    <p>Correct answers: <b id="correctCount">0</b></p>
+    <p>Wrong answers: <b id="wrongCount">0</b></p>
+    <p>Maximum reward: 5 demo coins daily.</p>
+  </div>
+
+  <h3>Choose Category</h3>
+  <div id="quizCategories" class="grid"></div>
+
+  <div id="quizList"></div>
+
+  <div class="item">
+    <h3>🏆 Leaderboard Preview</h3>
+    <p>Your total demo coins:</p>
+    <h2>🪙 <span id="quizTotalCoins">0</span></h2>
+    <p class="muted">Global rankings will be enabled after connecting a secure user database.</p>
+  </div>
+</section>
+  
 <h2>📝 Knowledge Quiz</h2>
 <p class="muted">5 questions daily. Each correct answer earns 1 demo coin. Maximum 5 coins per day!</p>
 <div id="quizList"></div>
@@ -185,92 +230,116 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:20px}
 
 <script>
 
-const questions = [
- {id:"q1",q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
- {id:"q2",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
- {id:"q3",q:"200 का 25% कितना है?",options:["25","40","50","75"],answer:2},
- {id:"q4",q:"भारत का राष्ट्रीय पशु कौन है?",options:["शेर","बाघ","हाथी","घोड़ा"],answer:1},
- {id:"q5",q:"एक सप्ताह में कितने दिन होते हैं?",options:["5","6","7","8"],answer:2}
+
+const categories = [
+  "General Knowledge",
+  "Computer",
+  "English",
+  "Maths",
+  "Digital Marketing"
 ];
 
-let quizAnswers = {};
+const questions = [
+  {id:"q1",category:"General Knowledge",q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
+  {id:"q2",category:"Computer",q:"CPU का पूरा नाम क्या है?",options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],answer:0},
+  {id:"q3",category:"Maths",q:"200 का 25% कितना है?",options:["25","40","50","75"],answer:2},
+  {id:"q4",category:"General Knowledge",q:"भारत का राष्ट्रीय पशु कौन है?",options:["शेर","बाघ","हाथी","घोड़ा"],answer:1},
+  {id:"q5",category:"English",q:"Plural of Child क्या है?",options:["Childs","Children","Childes","Childrens"],answer:1},
+
+  {id:"q6",category:"Computer",q:"कंप्यूटर का दिमाग किसे कहते हैं?",options:["Mouse","Keyboard","CPU","Monitor"],answer:2},
+  {id:"q7",category:"English",q:"Opposite of Hot?",options:["Warm","Cold","Heat","Fire"],answer:1},
+  {id:"q8",category:"Maths",q:"12 × 5 कितना है?",options:["50","55","60","65"],answer:2},
+  {id:"q9",category:"Digital Marketing",q:"SEO का पूरा नाम क्या है?",options:["Search Engine Optimization","Social Email Option","Search Easy Online","Site Engine Order"],answer:0},
+  {id:"q10",category:"General Knowledge",q:"भारत का राष्ट्रीय पक्षी कौन है?",options:["तोता","मोर","कबूतर","हंस"],answer:1},
+
+  {id:"q11",category:"Computer",q:"HTML का उपयोग किसमें होता है?",options:["Web pages","Cooking","Painting walls","Driving"],answer:0},
+  {id:"q12",category:"English",q:"Past tense of Go?",options:["Goed","Going","Went","Gone"],answer:2},
+  {id:"q13",category:"Maths",q:"100 ÷ 4 कितना है?",options:["20","25","30","40"],answer:1},
+  {id:"q14",category:"Digital Marketing",q:"CTR का मतलब क्या है?",options:["Click Through Rate","Cost To Reach","Customer Time Report","Click Total Result"],answer:0},
+  {id:"q15",category:"General Knowledge",q:"भारत का राष्ट्रीय फूल कौन सा है?",options:["गुलाब","कमल","चमेली","सूरजमुखी"],answer:1}
+];
+
+let selectedCategory = "All";
+
+function selectQuizCategory(category) {
+  selectedCategory = category;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const today = new Date().toISOString().slice(0,10);
+  const answered = claimed[today] || [];
+  const correct = JSON.parse(localStorage.getItem("eliCorrect") || "{}");
+  const wrong = JSON.parse(localStorage.getItem("eliWrong") || "{}");
+
+  document.getElementById("attemptCount").textContent = answered.length;
+  document.getElementById("correctCount").textContent = correct[today] || 0;
+  document.getElementById("wrongCount").textContent = wrong[today] || 0;
+  document.getElementById("quizTotalCoins").textContent = coins;
+
+  document.getElementById("quizCategories").innerHTML =
+    ["All", ...categories].map(c =>
+      `<button class="${selectedCategory===c ? "" : "secondary"}"
+       onclick="selectQuizCategory('${c}')">${c}</button>`
+    ).join("");
+
+  const filtered = questions.filter(q =>
+    selectedCategory === "All" || q.category === selectedCategory
+  );
+
+  document.getElementById("quizList").innerHTML =
+    filtered.map(q => {
+      const done = answered.includes(q.id);
+      const limit = answered.length >= 5;
+
+      return `<div class="item">
+        <p class="muted">${q.category}</p>
+        <h3>${q.q}</h3>
+        ${q.options.map((o,i) =>
+          `<button class="option"
+          ${done || limit ? "disabled" : ""}
+          onclick="answerQuiz('${q.id}',${i})">${o}</button>`
+        ).join("")}
+        <p class="muted">${done ? "Completed today." :
+          limit ? "Daily limit reached." : "Correct answer earns 1 demo coin."}</p>
+      </div>`;
+    }).join("");
+}
+
+function answerQuiz(id, choice) {
+  const q = questions.find(x => x.id === id);
+  const today = new Date().toISOString().slice(0,10);
+
+  if (!q) return;
+
+  if (!claimed[today]) claimed[today] = [];
+
+  if (claimed[today].includes(id) || claimed[today].length >= 5) {
+    alert("Daily quiz limit reached!");
+    return;
+  }
+
+  claimed[today].push(id);
+
+  const correct = JSON.parse(localStorage.getItem("eliCorrect") || "{}");
+  const wrong = JSON.parse(localStorage.getItem("eliWrong") || "{}");
+
+  if (choice === q.answer) {
+    correct[today] = (correct[today] || 0) + 1;
+    addPoints(1, "Quiz completed: " + q.category);
+    alert("Correct answer! 1 demo coin added.");
+  } else {
+    wrong[today] = (wrong[today] || 0) + 1;
+    alert("Wrong answer! Correct answer: " + q.options[q.answer]);
+  }
+
+  localStorage.setItem("eliCorrect", JSON.stringify(correct));
+  localStorage.setItem("eliWrong", JSON.stringify(wrong));
+
+  saveData();
+  renderQuiz();
+}
   
-
-let coins=Number(localStorage.getItem("eliCoins")||0);
-let history=JSON.parse(localStorage.getItem("eliHistory")||"[]");
-let completed=JSON.parse(localStorage.getItem("eliLessons")||"[]");
-let claimed=JSON.parse(localStorage.getItem("eliClaimed")||"{}");
-
-function saveData(){
-localStorage.setItem("eliCoins",coins);
-localStorage.setItem("eliHistory",JSON.stringify(history));
-localStorage.setItem("eliLessons",JSON.stringify(completed));
-localStorage.setItem("eliClaimed",JSON.stringify(claimed));
-updateWallet();
-}
-
-function updateWallet(){
-document.getElementById("homeCoins").textContent=coins;
-document.getElementById("walletCoins").textContent=coins;
-document.getElementById("history").innerHTML=history.length?
-history.slice().reverse().map(x=>"<p>🪙 "+escapeHTML(x.text)+" <b>+"+x.amount+"</b><br><span class='muted'>"+escapeHTML(x.date)+"</span></p>").join(""):
-"<p class='muted'>No activity yet.</p>";
-}
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-window.scrollTo(0,0);
-if(id==="quiz")renderQuiz();
-if(id==="wallet")updateWallet();
-}
-
-function addPoints(amount,text){
-coins+=amount;
-history.push({amount,text,date:new Date().toLocaleString()});
-saveData();
-}
-
-function completeLesson(id){
-if(completed.includes(id)){
-alert("You have already marked this lesson complete.");
-return;
-}
-completed.push(id);
-addPoints(2,"Lesson completed: "+id);
-localStorage.setItem("eliLessons",JSON.stringify(completed));
-alert("Lesson marked complete! 2 demo points added.");
-}
-function renderQuiz(){
-const today=new Date().toISOString().slice(0,10);
-document.getElementById("quizList").innerHTML=questions.map(q=>{
-const done=claimed[today]&&claimed[today].includes(q.id);
-return `<div class="item"><h3>${q.q}</h3>
-${q.options.map((o,i)=>`<button class="option" ${done?"disabled":""} onclick="answerQuiz('${q.id}',${i})">${o}</button>`).join("")}
-<p class="muted" id="status-${q.id}">${done?"Completed today.": "Correct answer earns 5 demo points."}</p></div>`;
-}).join("");
-}
-
-function answerQuiz(id,choice){
-const q=questions.find(x=>x.id===id);
-const today=new Date().toISOString().slice(0,10);
-if(!q||claimed[today]?.includes(id))return;
-if(!claimed[today])claimed[today]=[];
-claimed[today].push(id);
-if(choice===q.answer){
-addPoints(5,"Correct quiz answer");
-document.getElementById("status-"+id).textContent="Correct! 5 demo points added.";
-}else{
-document.getElementById("status-"+id).textContent="Not quite. Correct answer: "+q.options[q.answer]+". No points added.";
-}
-saveData();
-renderQuiz();
-}
 
 function jobInfo(type)
 {
