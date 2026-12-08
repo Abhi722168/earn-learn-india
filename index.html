@@ -314,6 +314,32 @@ document.getElementById("userName").value=appData.name;
 document.getElementById("userEmail").value=appData.email;
 saveData();
 updateWallet();
+</script><script type="module">
+  import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import { getAuth }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  import { getFirestore }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB0EIeq7VBjyhV_VJCAyZwl4HOu1_8qjJo",
+    authDomain: "earn-and-learn-india.firebaseapp.com",
+    projectId: "earn-and-learn-india",
+    storageBucket: "earn-and-learn-india.firebasestorage.app",
+    messagingSenderId: "751598794638",
+    appId: "1:751598794638:web:13a1ba720337272f3296df"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("Firebase Connected Successfully!");
+  window.firebaseAuth = auth;
+  window.firebaseDB = db;
 </script>
 </body>
 </html>
